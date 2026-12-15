@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atelier — a spot-the-difference gallery</title>
+<meta name="description" content="Two near-identical pictures hang side by side, but the twin has been tampered with. Ring every difference in gold across five hand-drawn scenes: a harbor at dusk, a glasshouse, a night market, an alpine cabin and a coral reef.">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: #150f2a;
+    background: radial-gradient(1100px 640px at 50% 38%, #2a1e52 0%, #150f2a 68%);
+    font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    color: #e8defc;
+  }
+  main {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; padding: 14px;
+  }
+  canvas#game {
+    width: min(1280px, 98vw);
+    height: auto;
+    aspect-ratio: 1280 / 720;
+    border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 209, 102, 0.22);
+    cursor: crosshair;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #status {
+    margin: 0; font-size: 13.5px; letter-spacing: 0.02em;
+    color: rgba(203, 188, 242, 0.8); text-align: center;
+  }
+  noscript { color: #ffd166; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="game" width="1280" height="720"
+    aria-label="Twinlight Atelier, a spot-the-difference game. Two near-identical pictures sit side by side; click the differences in either picture."></canvas>
+  <p id="status" aria-live="polite">Twinlight Atelier is loading…</p>
+  <noscript>Twinlight Atelier needs JavaScript to hang its pictures.</noscript>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
